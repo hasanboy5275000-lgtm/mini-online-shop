@@ -1,0 +1,5 @@
+django
+djangorestframework
+Pillow
+requests
+python-dotenv

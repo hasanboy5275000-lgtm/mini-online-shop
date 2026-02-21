@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma Tasdiqlandi - Mini Online Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .success-container {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        h1 {
+            font-size: 32px;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+        .order-number {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-weight: bold;
+            padding: 15px;
+            background: #f0f3ff;
+            border-radius: 6px;
+        }
+        p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .order-details {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+        .detail-value {
+            color: #333;
+            font-weight: bold;
+        }
+        .order-items {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .order-items h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item-name {
+            color: #333;
+            font-weight: 500;
+        }
+        .item-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button, a {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .notification {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .info-text {
+            font-size: 13px;
+            color: #999;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>Buyurtma Muvaffaqiyatli Tasdiqlandi!</h1>
+        
+        <div class="notification">
+            📬 Sizga xabar elektron pochta orqali yuboriladi
+        </div>
+
+        <div class="order-number">
+            🔑 Buyurtma ID: #{{ order.id }}
+        </div>
+
+        <p>
+            Rahmat, <strong>{{ order.customer_name|title }}</strong>!
+            <br>
+            Sizning buyurtmangiz muvaffaqiyatli qabul qilindi. 
+            <br>
+            Yetkazib berish 2-5 kun ichida amalga oshiriladi.
+        </p>
+
+        <div class="order-details">
+            <h3 style="font-size: 16px; margin-bottom: 15px; color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+                Yetkazib Berish Ma'lumotlari
+            </h3>
+            <div class="detail-row">
+                <span class="detail-label">Yetkazib Berish Manzili:</span>
+                <span class="detail-value">{{ order.delivery_address }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Telefon:</span>
+                <span class="detail-value">{{ order.customer_phone }}</span>
+            </div>
+            {% if order.delivery_option %}
+            <div class="detail-row">
+                <span class="detail-label">Yetkazib Berish:</span>
+                <span class="detail-value">{{ order.delivery_option.name }} ({{ order.delivery_option.days }} kun)</span>
+            </div>
+            {% endif %}
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" style="color: #f39c12;">🔄 {{ order.get_status_display }}</span>
+            </div>
+        </div>
+
+        <div class="order-items">
+            <h3>📦 Tanlangan Mahsulotlar</h3>
+            {% for item in order.cart.items.all %}
+            <div class="item">
+                <div>
+                    <span class="item-name">{{ item.product.name }}</span>
+                    <br>
+                    <span style="font-size: 12px; color: #999;">{{ item.quantity }} dona × {{ item.price }} so'm</span>
+                </div>
+                <span class="item-price">{{ item.total }} so'm</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="order-details">
+            <h3 style="font-size: 16px; margin-bottom: 15px; color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+                💳 Narx Hisoblash
+            </h3>
+            <div class="detail-row">
+                <span class="detail-label">Mahsulotlar:</span>
+                <span class="detail-value">{{ order.subtotal }} so'm</span>
+            </div>
+            {% if order.discount_amount > 0 %}
+            <div class="detail-row" style="color: #27ae60;">
+                <span class="detail-label">Chegirma:</span>
+                <span class="detail-value">-{{ order.discount_amount }} so'm</span>
+            </div>
+            {% endif %}
+            {% if order.shipping_cost > 0 %}
+            <div class="detail-row">
+                <span class="detail-label">Yetkazib berish:</span>
+                <span class="detail-value">+{{ order.shipping_cost }} so'm</span>
+            </div>
+            {% endif %}
+            {% if order.tax > 0 %}
+            <div class="detail-row">
+                <span class="detail-label">Soliq:</span>
+                <span class="detail-value">+{{ order.tax }} so'm</span>
+            </div>
+            {% endif %}
+            <div class="detail-row" style="font-size: 16px; border-bottom: 2px solid #667eea; padding-top: 10px;">
+                <span class="detail-label">🎯 JAMI:</span>
+                <span class="detail-value" style="color: #27ae60; font-size: 18px;">{{ order.total_price }} so'm</span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'order_detail' order.id %}" class="btn-primary">📋 Buyurtma Detallari</a>
+            <a href="{% url 'home' %}" class="btn-secondary">← Bosh sahifaga qaytish</a>
+        </div>
+
+        <div class="info-text">
+            <strong>📞 Support:</strong> +998 90 123-45-67<br>
+            <strong>⏰ Ish vaqti:</strong> Dushanba-Juma (9:00 - 18:00)
+        </div>
+    </div>
+</body>
+</html>

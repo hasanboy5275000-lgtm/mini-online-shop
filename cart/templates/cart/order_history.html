@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma Tarixi - Mini Online Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .empty-message {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .empty-message h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .empty-message p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .btn-shop {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        .orders-list {
+            display: grid;
+            gap: 20px;
+        }
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .order-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .order-meta {
+            display: flex;
+            flex-direction: column;
+        }
+        .order-meta-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .order-meta-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: bold;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        .status-confirmed {
+            background: #cce5ff;
+            color: #004085;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            width: fit-content;
+        }
+        .order-items-preview {
+            margin-bottom: 15px;
+        }
+        .order-items-preview p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .order-items-preview .items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .item-badge {
+            background: #f0f3ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+        }
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .order-total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .btn-details {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-details:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 768px) {
+            .order-header {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📦 Buyurtma Tarixi</h1>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Bosh sahifa</a>
+            <a href="{% url 'cart_detail' %}">🛒 Savat</a>
+            <a href="{% url 'logout' %}">Chiqish</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-meta">
+                            <span class="order-meta-label">Buyurtma #</span>
+                            <span class="order-meta-value">#{{ order.id }}</span>
+                        </div>
+                        <div class="order-meta">
+                            <span class="order-meta-label">Sana</span>
+                            <span class="order-meta-value">{{ order.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        <div class="order-meta">
+                            <span class="order-meta-label">Holat</span>
+                            <span class="status-{{ order.status }}">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="order-meta">
+                            <span class="order-meta-label">Jami</span>
+                            <span class="order-meta-value" style="color: #27ae60;">{{ order.total_price }} so'm</span>
+                        </div>
+                    </div>
+
+                    <div class="order-items-preview">
+                        <p><strong>📦 Mahsulotlar:</strong></p>
+                        <div class="items">
+                            {% for item in order.cart.items.all %}
+                            <div class="item-badge">
+                                {{ item.product.name }} ({{ item.quantity }} dona)
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="order-footer">
+                        <div class="order-total">
+                            💰 {{ order.total_price }} so'm
+                        </div>
+                        <a href="{% url 'order_detail' order.id %}" class="btn-details">Ko'rish →</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-message">
+                <h2>Hali buyurtma yo'q</h2>
+                <p>Siz hali hech qanday buyurtma bermayaptiz. Mahsulotlarni ko'rish va sotib olishni boshlang!</p>
+                <a href="{% url 'home' %}" class="btn-shop">🛍️ Mahsulotlarni Ko'rish</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

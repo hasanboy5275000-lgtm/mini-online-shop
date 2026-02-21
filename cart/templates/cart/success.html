@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma Tasdiqlandi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .success-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        h1 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        .order-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #666;
+            font-weight: bold;
+        }
+        .info-value {
+            color: #333;
+        }
+        .total-price {
+            font-size: 18px;
+            color: #27ae60;
+            font-weight: bold;
+            border-top: 2px solid #27ae60;
+            padding-top: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .message {
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        a, button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-home {
+            background: #3498db;
+            color: white;
+        }
+        .btn-home:hover {
+            background: #2980b9;
+        }
+        .btn-shop {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-shop:hover {
+            background: #229954;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <div class="icon">✅</div>
+        
+        <h1>Buyurtma Tasdiqlandi!</h1>
+        
+        <p class="message">
+            Rahmat, <strong>{{ order.customer_name }}</strong>!<br>
+            Sizning buyurtmangiz qabul qilindi.
+        </p>
+
+        <div class="order-info">
+            <div class="info-row">
+                <span class="info-label">Buyurtma #</span>
+                <span class="info-value">#{{ order.id }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Telefon</span>
+                <span class="info-value">{{ order.customer_phone }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Manzil</span>
+                <span class="info-value">{{ order.delivery_address }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Sana</span>
+                <span class="info-value">{{ order.created_at|date:"d.m.Y H:i" }}</span>
+            </div>
+            <div class="total-price">
+                <span>Jami:</span>
+                <span>{{ order.total_price }} so'm</span>
+            </div>
+        </div>
+
+        <p class="message">
+            📞 Admin tez orada siz bilan bog'lanadi.<br>
+            2-5 kun ichida yetkazib beriladi.
+        </p>
+
+        <div class="buttons">
+            <a href="{% url 'home' %}" class="btn-home">🏠 Bosh Sahifa</a>
+            <a href="{% url 'cart_detail' %}" class="btn-shop">🛒 Savat</a>
+        </div>
+    </div>
+</body>
+</html>

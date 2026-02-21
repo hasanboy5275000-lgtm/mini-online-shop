@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Mini Online Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 24px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .tab:hover {
+            background-color: #ecf0f1;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .section-header h2 {
+            color: #333;
+            font-size: 22px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #229954;
+        }
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .table th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .table tr:hover {
+            background-color: #f9f9f9;
+        }
+        .product-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        .actions .btn {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .category-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .category-item .name {
+            font-weight: bold;
+            color: #333;
+        }
+        .no-items {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            background: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚙️ Admin Panel</h1>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Bosh sahifa</a>
+            <a href="{% url 'logout' %}">Chiqish ({{ user.username }})</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('products')">📦 Mahsulotlar</button>
+            <button class="tab" onclick="showTab('categories')">📁 Kategoriyalar</button>
+        </div>
+
+        <!-- PRODUCTS TAB -->
+        <div id="products" class="tab-content active">
+            <div class="section-header">
+                <h2>📦 Mahsulotlar</h2>
+                <a href="{% url 'product_create' %}" class="btn btn-success">+ Mahsulot qo'shish</a>
+            </div>
+
+            {% if products %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Rasm</th>
+                            <th>Nomi</th>
+                            <th>Kategoriya</th>
+                            <th>Narx</th>
+                            <th>Tavsif</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                            <tr>
+                                <td>
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                                    {% else %}
+                                        <div style="width: 50px; height: 50px; background: #e0e0e0; border-radius: 5px; display: flex; align-items: center; justify-content: center;">📦</div>
+                                    {% endif %}
+                                </td>
+                                <td><strong>{{ product.name }}</strong></td>
+                                <td>{{ product.category.name }}</td>
+                                <td><strong>{{ product.price }} so'm</strong></td>
+                                <td>{{ product.description|truncatewords:5 }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <a href="{% url 'product_edit' product.id %}" class="btn btn-warning">✏️ Tahrirlash</a>
+                                        <a href="{% url 'product_delete' product.id %}" class="btn btn-danger">🗑️ O'chirish</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-items">
+                    <p>Hozircha mahsulot yo'q</p>
+                    <a href="{% url 'product_create' %}" class="btn btn-primary" style="margin-top: 20px;">+ Mahsulot qo'shish</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- CATEGORIES TAB -->
+        <div id="categories" class="tab-content">
+            <div class="section-header">
+                <h2>📁 Kategoriyalar</h2>
+                <button onclick="showCategoryForm()" class="btn btn-success">+ Kategoriya qo'shish</button>
+            </div>
+
+            <div id="category-form-container" style="display: none; margin-bottom: 20px;">
+                <div class="card">
+                    <h3>Yangi kategoriya</h3>
+                    <form method="POST" action="{% url 'category_add' %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="category-name">Kategoriya nomi:</label>
+                            <input type="text" id="category-name" name="name" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Qo'shish</button>
+                        <button type="button" class="btn btn-warning" onclick="hideCategoryForm()">Bekor qilish</button>
+                    </form>
+                </div>
+            </div>
+
+            {% if categories %}
+                <div class="category-list">
+                    {% for category in categories %}
+                        <div class="category-item">
+                            <span class="name">{{ category.name }}</span>
+                            <a href="{% url 'category_delete' category.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">O'chirish</a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-items">
+                    <p>Kategoriyalar yo'q</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showCategoryForm() {
+            document.getElementById('category-form-container').style.display = 'block';
+        }
+
+        function hideCategoryForm() {
+            document.getElementById('category-form-container').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

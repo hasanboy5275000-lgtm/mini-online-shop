@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        header {
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .table th {
+            background: #333;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .empty {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 5px;
+            color: #999;
+        }
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: right;
+            margin-bottom: 30px;
+        }
+        .summary p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+        .btn-checkout {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-checkout:hover {
+            background: #229954;
+        }
+        .btn-shop {
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-shop:hover {
+            background: #2980b9;
+        }
+        .btn-remove {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .quantity-form {
+            display: flex;
+            gap: 5px;
+        }
+        .quantity-form input {
+            width: 50px;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .quantity-form button {
+            padding: 6px 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .orders-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .orders-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .orders-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-orders {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-orders:hover {
+            background: #764ba2;
+        }
+        .recent-orders-list {
+            display: grid;
+            gap: 15px;
+        }
+        .order-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .order-info {
+            flex: 1;
+        }
+        .order-id {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .order-meta {
+            font-size: 13px;
+            color: #666;
+        }
+        .order-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-right: 15px;
+        }
+        .btn-view-order {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-view-order:hover {
+            background: #2980b9;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛒 Savat</h1>
+        <nav style="text-align: right; margin-top: 10px;">
+            <a href="{% url 'home' %}" style="color: white; text-decoration: none; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 5px; margin-right: 10px;">← Bosh sahifa</a>
+            {% if user.role == 'admin' %}
+                <a href="{% url 'product_create' %}" style="color: white; text-decoration: none; padding: 8px 15px; background: #27ae60; border-radius: 5px; margin-right: 10px;">➕ Mahsulot qo'sh</a>
+            {% endif %}
+            <a href="{% url 'logout' %}" style="color: white; text-decoration: none; padding: 8px 15px; background: rgba(255,255,255,0.1); border-radius: 5px;">Chiqish</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if cart and cart.items.all %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mahsulot</th>
+                        <th>Narx</th>
+                        <th>Miqdor</th>
+                        <th>Jami</th>
+                        <th>Amal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart.items.all %}
+                    <tr>
+                        <td><strong>{{ item.product.name }}</strong></td>
+                        <td>{{ item.price }} so'm</td>
+                        <td>
+                            <form method="POST" action="{% url 'update_cart_item' item.id %}" class="quantity-form">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                                <button type="submit">✓</button>
+                            </form>
+                        </td>
+                        <td><strong>{{ item.total }} so'm</strong></td>
+                        <td>
+                            <form method="POST" action="{% url 'remove_from_cart' item.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-remove">O'chirish</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="summary">
+                <p>Jami: {{ cart.total_price }} so'm</p>
+                <form method="GET" action="{% url 'checkout' %}" style="display: inline;">
+                    <button type="submit" class="btn btn-checkout">💳 Sotib Olish</button>
+                </form>
+                <a href="{% url 'home' %}" class="btn btn-shop">← Bosh Sahifa</a>
+            </div>
+        {% else %}
+            <div class="empty">
+                <h2>Savat bo'sh</h2>
+                <p>Mahsulotlarni ko'rish uchun bosh sahifaga o'ting</p>
+                <br>
+                <a href="{% url 'home' %}" class="btn btn-shop">Mahsulotlarni Ko'rish</a>
+            </div>
+        {% endif %}
+
+        <!-- Zakazlar Bo'limi -->
+        <div class="orders-section">
+            <h2>📋 Zakazlar Royhati va Tarixi</h2>
+            
+            <div class="orders-nav">
+                <a href="{% url 'order_history' %}" class="btn-orders">📅 To'liq Zakaz Tarixi</a>
+            </div>
+
+            <!-- Zakazlar Royhati -->
+            {% if orders %}
+                <div class="recent-orders-list">
+                    {% for order in orders %}
+                        <div class="order-item">
+                            <div class="order-info">
+                                <div class="order-id">📦 Zakaz #{{ order.id }}</div>
+                                <div class="order-meta" style="margin-top: 8px;">
+                                    <strong>Sana:</strong> {{ order.created_at|date:"d.m.Y H:i" }}
+                                </div>
+                                <div class="order-meta" style="margin-top: 5px;">
+                                    <strong>Mijoz:</strong> {{ order.customer_name }} | 📱 {{ order.customer_phone }}
+                                </div>
+                                <div class="order-meta" style="margin-top: 5px;">
+                                    <strong>Manzil:</strong> 📍 {{ order.delivery_address }}
+                                </div>
+                                <div class="order-meta" style="margin-top: 5px;">
+                                    <strong>Mahsulotlar:</strong>
+                                    {% for item in order.cart.items.all %}
+                                        {{ item.product.name }} x{{ item.quantity }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <div class="order-meta" style="margin-top: 8px;">
+                                    {% if order.status == 'pending' %}
+                                        <span style="background: #fff3cd; color: #856404; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">⏳ Kutilmoqda</span>
+                                    {% elif order.status == 'confirmed' %}
+                                        <span style="background: #cce5ff; color: #004085; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">✅ Tasdiqlandi</span>
+                                    {% elif order.status == 'shipped' %}
+                                        <span style="background: #d1ecf1; color: #0c5460; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">📦 Yo'lda</span>
+                                    {% elif order.status == 'delivered' %}
+                                        <span style="background: #d4edda; color: #155724; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">🚚 Yetkazildi</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div style="text-align: right; flex-shrink: 0;">
+                                <div class="order-price" style="font-size: 18px; margin-bottom: 15px;">{{ order.total_price }} so'm</div>
+                                <a href="{% url 'order_detail' order.id %}" class="btn-view-order">Tafsilotlar →</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-orders">
+                    <p>Hali zakaz berilmagan</p>
+                    <p style="font-size: 13px; margin-top: 10px;">Birinchi buyurtmani amalga oshirish uchun mahsulotlar qo'shing!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+
